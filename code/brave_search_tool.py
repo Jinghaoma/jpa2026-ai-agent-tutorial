@@ -1,29 +1,40 @@
-"""検索語を確認した後にだけ使う、Brave Search の読み取り専用ツール。"""
-
-from http.client import HTTPSConnection
-from json import loads
+import json
+import sys
+from pathlib import Path
 from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
-from workshop import key, visible
-
+sys.stdout.reconfigure(encoding="utf-8")
 
 def search(query):
-    if not query or len(query) > 180 or query != visible(query) or "\n" in query:
-        raise ValueError("検索語は 1〜180 文字の 1 行で指定してください。")
-    secret = key("BRAVE_API_KEY")
+    key_file = Path(__file__).resolve().parent.parent / "Brave Search API.txt"
+    api_key = key_file.read_text(encoding="utf-8-sig").strip()
+
     params = urlencode({"q": query, "count": 5})
-    connection = HTTPSConnection("api.search.brave.com", timeout=15)
-    try:
-        connection.request("GET", "/res/v1/web/search?" + params,
-                           headers={"Accept": "application/json", "X-Subscription-Token": secret})
-        response = connection.getresponse()
-        if response.status != 200:
-            raise RuntimeError("検索サービスからの応答を確認してください。")
-        data = loads(response.read(1_000_000))
-    finally:
-        connection.close()
-    rows = data.get("web", {}).get("results", [])[:5]
+    request = Request(
+        f"https://api.search.brave.com/res/v1/web/search?{params}",
+        headers={
+            "Accept": "application/json",
+            "X-Subscription-Token": api_key,
+        },
+    )
+
+    with urlopen(request, timeout=30) as response:
+        data = json.load(response)
+
+    results = data.get("web", {}).get("results", [])
+    if not results:
+        return "検索結果はありませんでした。"
+
     return "\n\n".join(
-        f"{i}. {visible(item.get('title', ''))[:150]}\n{visible(item.get('url', ''))[:300]}\n"
-        f"{visible(item.get('description', ''))[:300]}" for i, item in enumerate(rows, 1)
-    ) or "検索結果はありませんでした。"
+        f"{i}. {item['title']}\n{item['url']}\n{item.get('description', '')}"
+        for i, item in enumerate(results, 1)
+    )
+
+
+if __name__ == "__main__":
+    query = " ".join(sys.argv[1:]) or input("検索語：")
+    try:
+        print(search(query))
+    except Exception as e:
+        print(f"検索エラー：{e}")

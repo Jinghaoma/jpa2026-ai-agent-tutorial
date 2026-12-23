@@ -1,16 +1,21 @@
-"""番号で教材を起動する。例　python run.py 3"""
+"""番号で講習のスクリプトを選ぶ。例　python run.py 3"""
 
+import argparse
 import runpy
 import sys
 from pathlib import Path
 
+
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in {str(i) for i in range(12)}:
-        raise SystemExit("使い方　python run.py 0〜11の番号 [--live]")
-    level = int(sys.argv.pop(1))
-    if level in (4, 9) and sys.argv[1:]:
-        raise SystemExit("V4 と V9 はオフライン演習です。番号だけで起動してください。")
-    folder = Path(__file__).resolve().parent / "code"
+    parser = argparse.ArgumentParser(description="講習の Python 教材を実行します。")
+    parser.add_argument("level", type=int, choices=range(12), help="V0〜V11 の番号")
+    level = parser.parse_args().level
+    root = Path(__file__).resolve().parent
+    folder = root / "code"
     (lesson,) = folder.glob(f"V{level}-*.py")
+    if level != 4 and "ここをAPI-Keyに書き換えてください" in lesson.read_text(encoding="utf-8"):
+        raise SystemExit(f"code/{lesson.name} の api_key にご自身の OpenRouter API キーを設定してください。")
+    if level >= 4 and Path.cwd().resolve() != root:
+        raise SystemExit("README.md と run.py があるフォルダーに移動してから実行してください。")
     sys.path.insert(0, str(folder))
     runpy.run_path(str(lesson), run_name="__main__")

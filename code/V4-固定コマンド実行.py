@@ -1,27 +1,22 @@
-"""V4　自分で決めた固定コマンドを、一時フォルダーで一度だけ実行する。"""
+"""
+V4：固定コマンド実行
 
-import os
+概要：
+PythonからWindows CMDの固定コマンドを実行し、ファイルを作成します。
+
+前バージョンから追加・変更した要素：
+・V3のLLM対話から一度離れ、subprocessによるコンピュータ操作を追加しました。
+・ノート.txtの作成と書き込みを固定コマンドで実演します。
+"""
+
 import subprocess
-import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
+# このファイルの位置から、配布フォルダ（public）を作業場所にします。
+project_root = Path(__file__).resolve().parent.parent
 
-def main():
-    with TemporaryDirectory() as folder:
-        if os.name == "nt":
-            # /d で AutoRun を無効化し、/u で出力を UTF-16 に固定する。
-            cmd = Path(os.environ["SystemRoot"]) / "System32" / "cmd.exe"
-            command = [str(cmd), "/d", "/u", "/c", "echo こんにちは>ノート.txt"]
-            encoding = "utf-16-le"
-        else:
-            command = [sys.executable, "-I", "-c",
-                       "from pathlib import Path; Path('ノート.txt').write_text('こんにちは', encoding='utf-8')"]
-            encoding = "utf-8"
-        subprocess.run(command, cwd=folder, check=True, timeout=10)
-        print("一時ファイルの内容 >", (Path(folder) / "ノート.txt").read_text(encoding=encoding).strip())
-    print("練習用の一時フォルダーを片付けました。")
+# 実行するWindows CMDコマンドを文字列として用意します。
+command = r'type nul > "ノート.txt" && echo こんにちは > "ノート.txt"'
 
-
-if __name__ == "__main__":
-    main()
+# コマンドを実行し、失敗した場合は例外を発生させます。
+subprocess.run(command, shell=True, check=True, cwd=project_root)

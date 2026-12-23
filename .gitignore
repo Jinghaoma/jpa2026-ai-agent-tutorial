@@ -1,7 +1,7 @@
 # Local credentials, private inputs and export files
 .env
 .env.*
-!.env.example
+/Brave Search API.txt
 *.pem
 *.key
 *.p12
