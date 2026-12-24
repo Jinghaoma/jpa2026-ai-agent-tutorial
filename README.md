@@ -28,10 +28,10 @@ python -m venv .venv
 
 V0 から始める場合は、まず OpenRouter のキーだけで試せます。V4 は Windows の固定コマンドを実行するため、どちらのキーも不要です。
 
-| サービス | 用途 | 必要な演習 | 公式の取得先 |
-|---|---|---|---|
-| OpenRouter | AI モデルに質問や指示を送る | V0〜V3、V5〜V11 | [OpenRouter で API キーを取得](https://openrouter.ai/keys) |
-| Brave Search | Web を検索する | V7〜V11 で Web 検索を使うときのみ | [Brave Search で API キーを取得](https://api-dashboard.search.brave.com/app/keys) |
+| サービス（公式サイト） | 用途 | 必要な演習 | API ドキュメント | API キー |
+|---|---|---|---|---|
+| [OpenRouter](https://openrouter.ai/) | AI モデルに質問や指示を送る | V0〜V3、V5〜V11 | [利用ガイド](https://openrouter.ai/docs/quickstart) | [キーを取得](https://openrouter.ai/keys) |
+| [Brave Search](https://search.brave.com/) | Web を検索する | V7〜V11 で Web 検索を使うときのみ | [利用ガイド](https://api-dashboard.search.brave.com/documentation/quickstart) | [キーを取得](https://api-dashboard.search.brave.com/app/keys) |
 
 ### OpenRouter の設定
 
@@ -45,7 +45,7 @@ V0 から始める場合は、まず OpenRouter のキーだけで試せます�
 
 ### Brave Search の設定
 
-初めて利用する場合は、[公式の手順](https://api-dashboard.search.brave.com/documentation/quickstart)に沿って Web 検索を利用できるプランを有効にし、キーを作成します。`run.py` と同じ場所に `Brave Search API.txt` を作成し、Brave Search のキーだけを 1 行で記入して UTF-8 で保存してください。V8 では `curl.exe` も使います。
+初めて利用する場合は、[Brave Search API](https://brave.com/search/api/) で Web 検索を利用できるプランを有効にし、キーを作成します。`run.py` と同じ場所に `Brave Search API.txt` を作成し、Brave Search のキーだけを 1 行で記入して UTF-8 で保存してください。V8 では `curl.exe` も使います。
 
 ### API キーと入力内容の取り扱い
 
