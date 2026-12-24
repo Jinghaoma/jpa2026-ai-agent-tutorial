@@ -4,7 +4,7 @@
 
 **[講習スライド（PDF・全69ページ）](AI-Agents-for-Psychology-Workshop-Slides.pdf)** ・ [講義とコードの対応](docs/guide.md) ・ [大会の発表記録](https://researchmap.jp/jinghaoma/presentations/55721732) ・ [教材の利用について](NOTICE.md)
 
-講習で配布した Python コードを V0〜V11 の順に収録しています。各ファイルを単独で実行できます。V4 は Windows の固定コマンドを実行します。それ以外の 11 本は、ご自身の API キーで OpenRouter に接続します。
+講習で配布した Python コードを V0〜V11 の順に収録しています。各ファイルを単独で実行できます。**Web 検索を含むすべての演習を試すには、OpenRouter と Brave Search の API キーが 1 つずつ必要です。**
 
 > [!WARNING]
 > **V4 以降の演習では、パソコン上のファイルを実際に操作します。** コマンドによっては、作業フォルダーの外にあるファイルまで意図せず上書きしたり、削除したりするおそれがあります。
@@ -24,16 +24,30 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## 2　自分の API キーを設定する
+## 2　API キーの取得と設定
 
-まず [V0 のファイル](code/V00-固定メッセージ送信.py)をエディターで開きます。次の行の引用符の中だけを、ご自身の OpenRouter API キーに置き換えて保存します。
+V0 から始める場合は、まず OpenRouter のキーだけで試せます。V4 は Windows の固定コマンドを実行するため、どちらのキーも不要です。
+
+| サービス | 用途 | 必要な演習 | 公式の取得先 |
+|---|---|---|---|
+| OpenRouter | AI モデルに質問や指示を送る | V0〜V3、V5〜V11 | [OpenRouter で API キーを取得](https://openrouter.ai/keys) |
+| Brave Search | Web を検索する | V7〜V11 で Web 検索を使うときのみ | [Brave Search で API キーを取得](https://api-dashboard.search.brave.com/app/keys) |
+
+### OpenRouter の設定
+
+[V0 のファイル](code/V00-固定メッセージ送信.py)をエディターで開きます。次の行の引用符の中だけを、ご自身の OpenRouter API キーに置き換えて保存します。
 
 ```python
     api_key="ここをAPI-Keyに書き換えてください",
 ```
 
-- **OpenRouter**　試すファイルごとに同じ箇所を設定します。V4 にはキーの設定がありません。モデル ID は講習時のままです。利用できない場合は、該当ファイルの `model=` を利用可能な ID に変更してください。
-- **Brave Search**　V7〜V11 で Web 検索を使うときは、`run.py` と同じ場所に `Brave Search API.txt` を作成します。ご自身の Brave Search API キーだけを 1 行で記入し、UTF-8 で保存してください。V8 では `curl.exe` も使います。
+他の演習でも、試すファイルごとに同じ箇所を設定します。モデル ID は講習時のままです。利用できない場合は、該当ファイルの `model=` を利用可能な ID に変更してください。
+
+### Brave Search の設定
+
+初めて利用する場合は、[公式の手順](https://api-dashboard.search.brave.com/documentation/quickstart)に沿って Web 検索を利用できるプランを有効にし、キーを作成します。`run.py` と同じ場所に `Brave Search API.txt` を作成し、Brave Search のキーだけを 1 行で記入して UTF-8 で保存してください。V8 では `curl.exe` も使います。
+
+### API キーと入力内容の取り扱い
 
 **キーを書き込んだ Python ファイルは、Git にコミットしたり他の人に渡したりしないでください。** このリポジトリで `Brave Search API.txt` は Git の管理対象から除外しています。`code/V*.py` は管理対象です。個人の練習には ZIP を展開したコピーを使ってください。
 
