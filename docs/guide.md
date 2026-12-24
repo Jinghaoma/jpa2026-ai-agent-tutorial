@@ -1,6 +1,6 @@
 # 講義とコードの対応
 
-[日本心理学会第90回大会 TWS05](https://researchmap.jp/jinghaoma/presentations/55721732) の[講習スライド（PDF・全69ページ）](TWS05-slides.pdf)に沿って、各段階で変わる箇所を示します。実行前に [API キーの設定と実行上の注意](../README.md) を確認してください。
+[日本心理学会第90回大会 TWS05](https://researchmap.jp/jinghaoma/presentations/55721732) の[講習スライド（PDF・全69ページ）](../AI-Agents-for-Psychology-Workshop-Slides.pdf)に沿って、各段階で変わる箇所を示します。実行前に [API キーの設定と実行上の注意](../README.md) を確認してください。
 
 | ページ | 版 | 確認すること |
 |---|---|---|

@@ -19,7 +19,7 @@
 *.zip
 *.ppt*
 *.pdf
-!/docs/TWS05-slides.pdf
+!/AI-Agents-for-Psychology-Workshop-Slides.pdf
 *.doc*
 ノート*.txt
 _work/
