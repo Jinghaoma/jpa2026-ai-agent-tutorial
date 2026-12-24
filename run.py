@@ -12,7 +12,7 @@ if __name__ == "__main__":
     level = parser.parse_args().level
     root = Path(__file__).resolve().parent
     folder = root / "code"
-    (lesson,) = folder.glob(f"V{level}-*.py")
+    (lesson,) = folder.glob(f"V{level:02d}-*.py")
     if level != 4 and "ここをAPI-Keyに書き換えてください" in lesson.read_text(encoding="utf-8"):
         raise SystemExit(f"code/{lesson.name} の api_key にご自身の OpenRouter API キーを設定してください。")
     if level >= 4 and Path.cwd().resolve() != root:

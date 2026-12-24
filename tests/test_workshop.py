@@ -13,11 +13,15 @@ PLACEHOLDER = "ここをAPI-Keyに書き換えてください"
 
 
 def lesson(n):
-    (script,) = CODE.glob(f"V{n}-*.py")
+    (script,) = CODE.glob(f"V{n:02d}-*.py")
     return script
 
 
 class WorkshopTests(unittest.TestCase):
+    def test_lesson_filename_order(self):
+        names = sorted(p.name for p in CODE.glob("V*.py"))
+        self.assertEqual(names, [lesson(n).name for n in range(12)])
+
     def test_scripts_compile(self):
         for script in [ROOT / "run.py", *CODE.glob("*.py")]:
             with self.subTest(file=script.name):
