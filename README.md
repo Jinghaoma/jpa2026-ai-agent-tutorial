@@ -2,7 +2,7 @@
 
 **日本心理学会第90回大会　TWS05**　｜　2026年9月5日　｜　馬 景昊（東北大学）
 
-**[講習スライド（PDF・全69ページ）](AI-Agents-for-Psychology-Workshop-Slides.pdf)** ・ [講義とコードの対応](docs/guide.md) ・ [大会の発表記録](https://researchmap.jp/jinghaoma/presentations/55721732) ・ [教材の利用について](NOTICE.md)
+**[講習スライド（PDF・全69ページ）](AI-Agents-for-Psychology-Workshop-Slides.pdf)** ・ [講義とコードの対応](docs/guide.md) ・ [教材の利用について](NOTICE.md)
 
 講習で配布した Python コードを V0〜V11 の順に収録しています。各ファイルを単独で実行できます。**Web 検索を含むすべての演習を試すには、OpenRouter と Brave Search の API キーが 1 つずつ必要です。**
 
