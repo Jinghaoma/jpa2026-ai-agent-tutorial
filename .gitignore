@@ -19,6 +19,7 @@
 *.zip
 *.ppt*
 *.pdf
+!/docs/TWS05-slides.pdf
 *.doc*
 ノート*.txt
 _work/
